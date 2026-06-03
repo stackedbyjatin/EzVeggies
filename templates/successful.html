@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Confirmation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6f8fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 80px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .icon-circle {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      background-color: #28a745;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: flipExpand 0.8s ease forwards;
+      transform: scale(0) rotateY(0deg);
+    }
+
+    .success-icon {
+      font-size: 50px;
+      color: white;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #333;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    p {
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .details {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #555;
+      text-align: center;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.8s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .details p {
+      margin: 5px 0;
+    }
+
+    .details strong {
+      color: #000;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #888;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 1s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes flipExpand {
+      0% {
+        transform: scale(0) rotateY(0deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.1) rotateY(180deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotateY(360deg);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="icon-circle">
+      <div class="success-icon">✅</div>
+    </div>
+    <h2>Payment Added Successfully</h2>
+    <p>Your payment has been added and processed successfully.</p>
+
+    <div class="footer">
+      Thank you for your payment!
+    </div>
+    <button><a href="{% url 'index' %}" type="submit">Back to Home</a></button>
+  </div>
+
+</body>
+</html>

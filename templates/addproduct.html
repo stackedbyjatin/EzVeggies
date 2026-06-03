@@ -1,0 +1,76 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+ <style>
+    .row{background-color: rgb(255, 255, 255); justify-content: center;  align-items: center;  font-family:Amaranth;}
+    h1{text-align: center; margin-bottom: 10px;}
+    input[type="text"],input[type="integer"]
+    {padding: 12px;  margin-bottom: 20px; border-radius: 0%;} 
+    .btn{background:#80B500; color: rgb(255, 255, 255); border-radius: 0%;}
+    .btn:hover{background:rgb(6, 6, 119); color: rgb(255, 255, 255); border-radius: 0%;}
+    .return-link{display: block;  margin-top: 20px;  color: rgb(51, 51, 51); text-decoration: none;}
+    .return-link:hover {text-decoration:none;}
+    </style>
+  </head>
+  <body>
+    <div class="row pt-5 pb-5">
+         <div class="col-4"></div>
+          <div class="col-4 p-5">
+            <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+          
+            <h1>ADD PRODUCT</h1>
+             <label>Name</label>
+             <input type="text" class="form-control" placeholder=" First name" name="n" required><br>
+              <label for="">
+                <select class="form-select" aria-label="Default select example" name="cat">
+                    <option selected >Select Category</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Bakery Products">Bakery Products</option>
+                </select>
+                </label><br><br>  
+             <label>Product</label>
+             <input type="text" class="form-control" placeholder=" Product name" name="p" required><br>
+             <label>Quantity</label>
+             <input type="text" class="form-control" oninput="f1()" placeholder="(in kg )(in pieces if bakery products )" name="q" id="qty"  value="1" required><br>
+             <label>RATE</label>
+             <input type="text" class="form-control" oninput="f1()" placeholder="(per kg rate)" name="r" id="rt" value="1" required><br> 
+             <label>Total</label>
+         <input type="text" class="form-control" placeholder="" name="t" id="total" readonly><br>
+         <label>image</label>
+         <input type="file" class="form-control" placeholder="" name="img" id="" ><br>
+        <button class="btn">ADD</button>
+         <a href="#" class="return-link">Return to Store</a>
+            </form>
+          </div>
+           <div class="col-4"></div>
+    </div>
+
+<script>
+    function f1(){
+        qty=parseFloat( document.getElementById('qty').value)
+        rate=parseFloat(document.getElementById('rt').value)
+        bill=qty*rate
+        document.getElementById('total').value=bill
+    }
+</script>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    
+{% if msg %}
+<script>
+alert("{{msg}}")
+</script>
+{% endif %}
+{% endblock %}
+  </body>
+</html>

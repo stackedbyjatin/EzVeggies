@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Complete Your Order</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script> 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #87db34 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .address-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #27ae60;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .address-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .address-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .address-card p {
+            color: #666;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .add-address-form {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .product-quantity {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-method {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: #3498db;
+            background: #f0f8ff;
+        }
+
+        .payment-method.selected {
+            border-color: #27ae60;
+            background: #f0fff4;
+        }
+
+        .msg {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-cart h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Checkout</h1>
+            <p>Complete your order in just a few steps</p>
+        </div>
+
+        {% if msg %}
+            <div class="msg">{{ msg }}</div>
+        {% endif %}
+
+        <div class="checkout-content">
+            <!-- Left Side - Address Section -->
+            <div class="section">
+                <h2>📍 Delivery Address</h2>
+                
+                {% if user_address %}
+                    <div class="address-card">
+                        <h3>Saved Address</h3>
+                        <p><strong>{{ user_address.fname }} {{ user_address.lname }}</strong></p>
+                        <p>{{ user_address.address }}</p>
+                        <p>{{ user_address.city }}, {{ user_address.state }} {{ user_address.pcode }}</p>
+                        <p>Email: {{ user_address.email }}</p>
+                        <p>Phone: {{ user_address.phone }}</p>
+                        <button class="btn" onclick="toggleAddressForm()" style="margin-top: 10px;">Update Address</button>
+                    </div>
+                {% else %}
+                    <p style="color: #666; margin-bottom: 20px;">Please add your delivery address</p>
+                {% endif %}
+
+                <div class="add-address-form" id="addressForm" {% if user_address %}style="display: none;"{% endif %}>
+                    <h3 style="margin-bottom: 20px; color: #2c3e50;">{% if user_address %}Update Address{% else %}Add New Address{% endif %}</h3>
+                    <form method="POST" action="{% url 'save_address' %}">
+                        {% csrf_token %}
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">First Name</label>
+                                <input type="text" id="fname" name="fname" value="{% if user_address %}{{ user_address.fname }}{% endif %}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lname">Last Name</label>
+                                <input type="text" id="lname" name="lname" value="{% if user_address %}{{ user_address.lname }}{% endif %}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="{% if user_address %}{{ user_address.email }}{% else %}{{ user.email }}{% endif %}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" value="{% if user_address %}{{ user_address.phone }}{% endif %}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" name="address" value="{% if user_address %}{{ user_address.address }}{% endif %}" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" value="{% if user_address %}{{ user_address.city }}{% endif %}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state" value="{% if user_address %}{{ user_address.state }}{% endif %}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" name="pincode" value="{% if user_address %}{{ user_address.pcode }}{% endif %}" required>
+                        </div>
+                        <button type="submit" class="btn">Save Address</button>
+                    </form>
+                </div>
+
+                <h2 style="margin-top: 30px;">💳 Payment Method</h2>
+                <div class="payment-methods">
+                    <div class="payment-method selected" data-method="razorpay">
+                        <div style="font-size: 1.5rem;">💳</div>
+                        <div>Razorpay</div>
+                    </div>
+                    <div class="payment-method" data-method="cash">
+                        <div style="font-size: 1.5rem;">💰</div>
+                        <div>Cash on Delivery</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Products and Order Summary -->
+            <div class="section">
+                <h2>🛍️ Your Order</h2>
+                
+                {% if cart_items %}
+                    {% for item in cart_items %}
+                        <div class="product-item">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="product-image">
+                            {% else %}
+                                <div class="product-image" style="background: linear-gradient(135deg, #ff6b6b, #ffa726); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                    {{ item.product.name|first }}
+                                </div>
+                            {% endif %}
+                            <div class="product-details">
+                                <div class="product-name">{{ item.product.name }}</div>
+                                <div class="product-price">₹{{ item.product.rate }}</div>
+                                <div class="product-quantity">Quantity: {{ item.quantity }}</div>
+                                <div class="product-quantity">Total: ₹{{ item.total_price }}</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    <div class="order-summary">
+                        <h3 style="margin-bottom: 20px; color: #2c3e50;">Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>₹{{ total }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Charge:</span>
+                            <span>₹30</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total:</span>
+                            <span>₹{{ total|add:30 }}</span>
+                        </div>
+                    </div>
+
+                    {% if user_address %}
+                        <button class="checkout-btn" onclick="payNow()">
+                            🚀 Proceed to Payment
+                        </button>
+                    {% else %}
+                        <button class="checkout-btn" disabled style="opacity: 0.6; cursor: not-allowed;">
+                            Please Add Address First
+                        </button>
+                    {% endif %}
+                {% else %}
+                    <div class="empty-cart">
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products to your cart to proceed with checkout.</p>
+                        <a href="{% url 'allproduct' %}" class="btn" style="display: inline-block; margin-top: 20px; text-decoration: none;">
+                            Continue Shopping
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle address form
+        function toggleAddressForm() {
+            const form = document.getElementById('addressForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Proceed to payment
+        function proceedToPayment() {
+            const selectedPayment = document.querySelector('.payment-method.selected');
+            const paymentMethod = selectedPayment.dataset.method;
+            
+            if (paymentMethod === 'razorpay') {
+                // Redirect to Razorpay payment
+                window.location.href = '{% url "create_order" %}';
+            } else if (paymentMethod === 'cash') {
+                // Handle cash on delivery
+                if (confirm('Confirm Cash on Delivery order?')) {
+                    alert('Order placed successfully! 🎉\nYou will pay cash on delivery.');
+                    // In real implementation, you would create an order record
+                    // window.location.href = '/order-success/';
+                }
+            }
+        }
+    </script>
+    <script>
+     function payNow() { 
+            var options = { 
+                "key": "rzp_test_q10M6Qqv26cAcF", // Replace with your Razorpay Test Key 
+                "amount": 100*{{total}}, // Amount in paisa (10000 = 100 INR) 
+                "currency": "INR", 
+                "name": "My Website", 
+                "description": "Test Payment", 
+                "handler": function (response) { 
+                    // alert("Payment Successful! Payment ID: " + response.razorpay_payment_id); 
+                    window.location.href = "/successful/";
+ 
+                    // Send payment details to Django 
+                    fetch("/save_payment/", {  // Django API URL 
+                        method: "POST", 
+                        headers: { "Content-Type": "application/json" }, 
+                        body: JSON.stringify({ 
+                            payment_id: response.razorpay_payment_id, 
+                            amount: {{total}}*100, 
+                            status: "Success" 
+                        }) 
+                    }) 
+                    .then(res => res.json()) 
+                    .then(data => {
+        // console.log("Payment Saved:", data);
+        window.location.href = "/successful/";
+    })
+                    .catch(error => console.error("Error:", error)); 
+                } 
+            }; 
+ 
+            var rzp = new Razorpay(options); 
+            rzp.open(); 
+        } 
+    </script> 
+
+</body>
+</html>
